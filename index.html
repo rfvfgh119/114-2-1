@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>六號叔叔｜社會科期中考急救總部</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #121212;
+            --card-bg: #1e1e24;
+            --primary: #ff5722;
+            --secondary: #00e5ff;
+            --text-main: #ffffff;
+            --text-muted: #aaaaaa;
+            --btn-hanlin: #4caf50;
+            --btn-kangxuan: #e91e63;
+            --btn-nani: #3f51b5;
+            --rap-color: #d500f9; /* RAP 專屬霓虹紫 */
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px 20px;
+            background: linear-gradient(180deg, #2a0800 0%, var(--bg-dark) 100%);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin: 0 0 10px 0;
+            text-shadow: 0 2px 10px rgba(255, 87, 34, 0.4);
+        }
+
+        p.subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin: 0 0 20px 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* 考前秘笈大按鈕 */
+        .hero-btn {
+            display: block;
+            text-align: center;
+            background: linear-gradient(45deg, #ff5722, #ff9800);
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 900;
+            padding: 18px 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(255, 87, 34, 0.5);
+            transition: transform 0.2s;
+        }
+        .hero-btn:active { transform: scale(0.98); }
+
+        /* 版本切換頁籤 */
+        .tabs {
+            display: flex;
+            justify-content: space-between;
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px 0;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active[data-target="hanlin"] { color: white; background-color: var(--btn-hanlin); }
+        .tab-btn.active[data-target="kangxuan"] { color: white; background-color: var(--btn-kangxuan); }
+        .tab-btn.active[data-target="nani"] { color: white; background-color: var(--btn-nani); }
+
+        /* 內容區塊 */
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .grade-section {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        h2 { margin-top: 0; font-size: 1.5rem; border-bottom: 1px solid #333; padding-bottom: 10px; }
+        h3 { font-size: 1.1rem; color: var(--secondary); margin: 15px 0 10px 0; }
+        h3.rap-title { color: var(--rap-color); }
+
+        /* 按鈕網格 */
+        .btn-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .link-btn {
+            display: inline-block;
+            text-align: center;
+            background-color: #333;
+            color: white;
+            text-decoration: none;
+            padding: 10px 5px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: background 0.2s;
+        }
+        
+        .link-btn:hover { background-color: #555; }
+        .link-btn.highlight { background-color: #ff9800; color: #000; font-weight: bold; }
+        .link-btn.quiz { background-color: var(--secondary); color: #000; font-weight: bold; }
+        .link-btn.rap { background-color: var(--rap-color); color: white; font-weight: bold; box-shadow: 0 0 8px rgba(213, 0, 249, 0.6); }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🏆 期中考拿分總部</h1>
+        <p class="subtitle">六號叔叔社會科特快車｜考前急救大禮包</p>
+    </header>
+
+    <div class="container">
+        <a href="https://drive.google.com/drive/folders/1UPrbh-kqMKoUZd0-zZXO2X2kMaE7Rc3r?usp=sharing" target="_blank" class="hero-btn">
+            📄 步驟一：點我下載【考前救命秘笈】
+        </a>
+
+        <h3 style="text-align: center; color: var(--text-muted); margin-bottom: 10px;">步驟二：請選擇你的課本版本</h3>
+        <div class="tabs">
+            <button class="tab-btn active" data-target="hanlin">翰林版</button>
+            <button class="tab-btn" data-target="kangxuan">康軒版</button>
+            <button class="tab-btn" data-target="nani">南一版</button>
+        </div>
+
+        <div id="hanlin" class="tab-content active">
+            <div class="grade-section">
+                <h2>🎓 五年級 (翰林)</h2>
+                
+                <h3 class="rap-title">🎤 神曲洗腦 (小夏唱 RAP)</h3>
+                <div class="btn-grid">
+                    <a href="https://youtube.com/shorts/nAghkrH2Qus" target="_blank" class="link-btn rap">🎧 期中 RAP</a>
+                </div>
+
+                <h3>🎬 重點彙整影片 (看懂邏輯)</h3>
+                <div class="btn-grid">
+                    <a href="https://youtu.be/oK0HAGE8nZs" target="_blank" class="link-btn">1-1 單元</a>
+                    <a href="https://youtu.be/Lo8AyuIe9WA" target="_blank" class="link-btn">1-2 單元</a>
+                    <a href="https://youtu.be/nZY_AX6LSYs" target="_blank" class="link-btn">1-3 單元</a>
+                    <a href="https://youtu.be/HZfJMThzths" target="_blank" class="link-btn">2-1 單元</a>
+                    <a href="https://youtu.be/_RCw_UuRsKY" target="_blank" class="link-btn">2-2 單元</a>
+                    <a href="https://youtu.be/4ea6nnhjzRY" target="_blank" class="link-btn highlight">🔥 期中彙整</a>
+                </div>
+
+                <h3>⚔️ 魔王挑戰賽 (實戰抓盲點)</h3>
+                <div class="btn-grid">
+                    <a href="https://wayground.com/join?gc=01767806" target="_blank" class="link-btn quiz">⚔️ 複習 100題</a>
+                    <a href="https://wayground.com/join?gc=60291454" target="_blank" class="link-btn quiz">🔥 素養 300題</a>
+                </div>
+            </div>
+            <div class="grade-section">
+                <h2>🎓 六年級 (翰林)</h2>
+                
+                <h3 class="rap-title">🎤 神曲洗腦 (小夏唱 RAP)</h3>
+                <div class="btn-grid">
+                    <a href="https://youtube.com/shorts/Gi3iaVwfD44" target="_blank" class="link-btn rap">🎧 期中 RAP</a>
+                </div>
+
+                <h3>🎬 重點彙整影片</h3>
+                <div class="btn-grid">
+                    <a href="https://youtu.be/DNhUYPc6X2U" target="_blank" class="link-btn">1-1 單元</a>
+                    <a href="https://youtu.be/nAl1kI-rxbs" target="_blank" class="link-btn">1-2 單元</a>
+                    <a href="https://youtu.be/PbUy_8U6g-0" target="_blank" class="link-btn">2-1 單元</a>
+                    <a href="https://youtu.be/pjXkuIxmY9Y" target="_blank" class="link-btn">2-2 單元</a>
+                    <a href="https://youtu.be/nbDYWiG1I98" target="_blank" class="link-btn highlight">🔥 期中彙整</a>
+                </div>
+
+                <h3>⚔️ 魔王挑戰賽</h3>
+                <div class="btn-grid">
+                    <a href="https://wayground.com/join?gc=42957182" target="_blank" class="link-btn quiz">⚔️ 複習 100題</a>
+                    <a href="https://wayground.com/join?gc=04847998" target="_blank" class="link-btn quiz">🔥 素養 300題</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="kangxuan" class="tab-content">
+            <div class="grade-section">
+                <h2>🎓 五年級 (康軒)</h2>
+                
+                <h3 class="rap-title">🎤 神曲洗腦 (小夏唱 RAP)</h3>
+                <div class="btn-grid">
+                    <a href="https://youtube.com/shorts/6eQ9bca1gAg" target="_blank" class="link-btn rap">🎧 期中 RAP</a>
+                </div>
+
+                <h3>🎬 重點彙整影片</h3>
+                <div class="btn-grid">
+                    <a href="https://youtu.be/yQ6_TvWIvnE" target="_blank" class="link-btn">1-1 單元</a>
+                    <a href="https://youtu.be/G0MJ6wZtH-A" target="_blank" class="link-btn">1-2 單元</a>
+                    <a href="https://youtu.be/O8O0Fm6jZZc" target="_blank" class="link-btn">2-1 單元</a>
+                    <a href="https://youtu.be/1YxR7PXhMtI" target="_blank" class="link-btn">2-2 單元</a>
+                    <a href="https://youtu.be/rz-tV5HFxZE" target="_blank" class="link-btn">2-3 單元</a>
+                    <a href="https://youtu.be/jYgFgbn-188" target="_blank" class="link-btn highlight">🔥 期中彙整</a>
+                </div>
+
+                <h3>⚔️ 魔王挑戰賽</h3>
+                <div class="btn-grid">
+                    <a href="https://wayground.com/join?gc=34878846" target="_blank" class="link-btn quiz">⚔️ 複習 100題</a>
+                    <a href="https://wayground.com/join?gc=29504894" target="_blank" class="link-btn quiz">🔥 素養 300題</a>
+                </div>
+            </div>
+            <div class="grade-section">
+                <h2>🎓 六年級 (康軒)</h2>
+
+                <h3 class="rap-title">🎤 神曲洗腦 (小夏唱 RAP)</h3>
+                <div class="btn-grid">
+                    <a href="https://youtube.com/shorts/lfE4Mjrc_7E" target="_blank" class="link-btn rap">🎧 期中 RAP</a>
+                </div>
+
+                <h3>🎬 重點彙整影片</h3>
+                <div class="btn-grid">
+                    <a href="https://youtu.be/Jiy3Iff8VzU" target="_blank" class="link-btn">1-1 單元</a>
+                    <a href="https://youtu.be/Zr0OQ2s0gpI" target="_blank" class="link-btn">1-2 單元</a>
+                    <a href="https://youtu.be/jWrjivoqwSc" target="_blank" class="link-btn">1-3 單元</a>
+                    <a href="https://youtu.be/8kiQEM9OuRE" target="_blank" class="link-btn highlight">🔥 期中彙整</a>
+                </div>
+
+                <h3>⚔️ 魔王挑戰賽</h3>
+                <div class="btn-grid">
+                    <a href="https://wayground.com/join?gc=53622142" target="_blank" class="link-btn quiz">⚔️ 複習 100題</a>
+                    <a href="https://wayground.com/join?gc=64632190" target="_blank" class="link-btn quiz">🔥 素養 300題</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="nani" class="tab-content">
+            <div class="grade-section">
+                <h2>🎓 五年級 (南一)</h2>
+
+                <h3 class="rap-title">🎤 神曲洗腦 (小夏唱 RAP)</h3>
+                <div class="btn-grid">
+                    <a href="https://youtube.com/shorts/BFjUekP5Cug" target="_blank" class="link-btn rap">🎧 期中 RAP</a>
+                </div>
+
+                <h3>🎬 重點彙整影片</h3>
+                <div class="btn-grid">
+                    <a href="https://youtu.be/dYob_G5P8M8" target="_blank" class="link-btn">1-1 單元</a>
+                    <a href="https://youtu.be/nNKcKgQyZKo" target="_blank" class="link-btn">1-2 單元</a>
+                    <a href="https://youtu.be/FCj7kSRRfKc" target="_blank" class="link-btn">1-3 單元</a>
+                    <a href="https://youtu.be/J7efyQnYFg0" target="_blank" class="link-btn">2-1 單元</a>
+                    <a href="https://youtu.be/-lmCYD5m9rU" target="_blank" class="link-btn">2-2 單元</a>
+                    <a href="https://youtu.be/uncfO52a28s" target="_blank" class="link-btn highlight">🔥 期中彙整</a>
+                </div>
+
+                <h3>⚔️ 魔王挑戰賽</h3>
+                <div class="btn-grid">
+                    <a href="https://wayground.com/join?gc=45929854" target="_blank" class="link-btn quiz">⚔️ 複習 100題</a>
+                    <a href="https://wayground.com/join?gc=39245182" target="_blank" class="link-btn quiz">🔥 素養 300題</a>
+                </div>
+            </div>
+            <div class="grade-section">
+                <h2>🎓 六年級 (南一)</h2>
+
+                <h3 class="rap-title">🎤 神曲洗腦 (小夏唱 RAP)</h3>
+                <div class="btn-grid">
+                    <a href="https://youtube.com/shorts/j-52OhooGcQ" target="_blank" class="link-btn rap">🎧 期中 RAP</a>
+                </div>
+
+                <h3>🎬 重點彙整影片</h3>
+                <div class="btn-grid">
+                    <a href="https://youtu.be/kDUcQxz2vKg" target="_blank" class="link-btn">1-1 單元</a>
+                    <a href="https://youtu.be/BIOzeiTwLFg" target="_blank" class="link-btn">1-2 單元</a>
+                    <a href="https://youtu.be/f04BSi7FwBU" target="_blank" class="link-btn">2-1 單元</a>
+                    <a href="https://youtu.be/LuZ6tqkvGV4" target="_blank" class="link-btn">2-2 單元</a>
+                    <a href="https://youtu.be/Ek9cr6vKuFY" target="_blank" class="link-btn highlight">🔥 期中彙整</a>
+                </div>
+
+                <h3>⚔️ 魔王挑戰賽</h3>
+                <div class="btn-grid">
+                    <a href="https://wayground.com/join?gc=53073278" target="_blank" class="link-btn quiz">⚔️ 複習 100題</a>
+                    <a href="https://wayground.com/join?gc=35140990" target="_blank" class="link-btn quiz">🔥 素養 300題</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // 移除所有 active 狀態
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                // 加上當前點擊的 active 狀態
+                btn.classList.add('active');
+                const targetId = btn.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
